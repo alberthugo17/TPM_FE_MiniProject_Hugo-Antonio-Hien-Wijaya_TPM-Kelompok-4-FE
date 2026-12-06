@@ -23,3 +23,237 @@
     />
     <link rel="stylesheet" href="style.css" />
   </head>
+  <body>
+    <input
+      type="radio"
+      name="auth-mode"
+      id="mode-login"
+      class="mode-radio"
+      checked
+    />
+    <input
+      type="radio"
+      name="auth-mode"
+      id="mode-register"
+      class="mode-radio"
+    />
+
+    <header class="top-action">
+      <label for="mode-register" class="mode-toggle-btn mode-toggle-btn--to-register">
+        Register
+      </label>
+      <label for="mode-login" class="mode-toggle-btn mode-toggle-btn--to-login">
+        LOGIN
+      </label>
+    </header>
+
+    <main class="page-wrapper">
+      <section class="auth-card" aria-label="Authentication">
+        <div class="auth-media">
+          <img
+            src="assets/onloginbox.jpg"
+            alt="Deep blue hydrangea flowers"
+            class="auth-media-img"
+          />
+        </div>
+
+        <div class="auth-panel">
+          <!-- Login View -->
+          <div id="login-view" class="auth-view">
+            <div class="auth-form-container">
+              <h1 class="auth-title">
+                Log in to <span class="brand-accent">NavyMart</span>
+              </h1>
+              <p class="auth-subtitle">
+                Welcome back! Please enter your details.
+              </p>
+
+              <form id="login-form" class="auth-form" action="#" method="post">
+                <div class="form-field">
+                  <label for="login-email" class="field-label">EMAIL ADDRESS</label>
+                  <input
+                    id="login-email"
+                    name="email"
+                    type="email"
+                    class="field-input"
+                    placeholder="johndoe@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="login-password" class="field-label">PASSWORD</label>
+                  <input
+                    id="login-password"
+                    name="password"
+                    type="password"
+                    class="field-input"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    minlength="6"
+                    required
+                  />
+                </div>
+
+                <div class="checkbox-row">
+                  <label for="remember-me" class="checkbox-label">
+                    <input
+                      id="remember-me"
+                      name="rememberMe"
+                      type="checkbox"
+                      class="checkbox-input"
+                    />
+                    <span>Remember Me</span>
+                  </label>
+                </div>
+
+                <button type="submit" class="primary-btn">PROCEED</button>
+              </form>
+
+              <div class="divider" aria-hidden="true">
+                <span>OR</span>
+              </div>
+
+              <div class="social-row" aria-label="Alternative sign-in options">
+                <button
+                  type="button"
+                  class="social-btn"
+                  aria-label="Continue with Google"
+                >
+                  <img src="assets/google.png" alt="Google" />
+                </button>
+                <button
+                  type="button"
+                  class="social-btn"
+                  aria-label="Continue with Apple"
+                >
+                  <img src="assets/apple.png" alt="Apple" />
+                </button>
+                <button
+                  type="button"
+                  class="social-btn"
+                  aria-label="Continue with Facebook"
+                >
+                  <img src="assets/facebook.png" alt="Facebook" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Registration View -->
+          <div id="register-view" class="auth-view">
+            <div class="auth-form-container">
+              <h1 class="auth-title auth-title--register">
+                Regis<span class="brand-accent">tration</span>
+              </h1>
+
+              <form id="register-form" class="auth-form" action="#" method="post">
+                <div class="form-field">
+                  <label for="register-first-name" class="field-label">FIRST NAME</label>
+                  <input
+                    id="register-first-name"
+                    name="firstName"
+                    type="text"
+                    class="field-input"
+                    placeholder="John"
+                    autocomplete="given-name"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="register-email" class="field-label">EMAIL ADDRESS</label>
+                  <input
+                    id="register-email"
+                    name="email"
+                    type="email"
+                    class="field-input"
+                    placeholder="johndoe@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="register-password" class="field-label">PASSWORD</label>
+                  <input
+                    id="register-password"
+                    name="password"
+                    type="password"
+                    class="field-input"
+                    placeholder="•••••••••••"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="register-confirm-password" class="field-label">CONFIRM PASSWORD</label>
+                  <input
+                    id="register-confirm-password"
+                    name="confirmPassword"
+                    type="password"
+                    class="field-input"
+                    placeholder="•••••••••••"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                  />
+                </div>
+
+                <div class="checkbox-row">
+                  <label for="agree-terms" class="checkbox-label">
+                    <input
+                      id="agree-terms"
+                      name="agreeTerms"
+                      type="checkbox"
+                      class="checkbox-input"
+                      required
+                    />
+                    <span>I agree to the Terms of Service and Privacy Policy.</span>
+                  </label>
+                </div>
+
+                <button type="submit" class="primary-btn">CREATE AN ACCOUNT</button>
+              </form>
+
+              <div class="divider" aria-hidden="true">
+                <span>OR</span>
+              </div>
+
+              <div class="social-row" aria-label="Alternative registration options">
+                <button
+                  type="button"
+                  class="social-btn"
+                  aria-label="Continue with Google"
+                >
+                  <img src="assets/google.png" alt="Google" />
+                </button>
+                <button
+                  type="button"
+                  class="social-btn"
+                  aria-label="Continue with Apple"
+                >
+                  <img src="assets/apple.png" alt="Apple" />
+                </button>
+                <button
+                  type="button"
+                  class="social-btn"
+                  aria-label="Continue with Facebook"
+                >
+                  <img src="assets/facebook.png" alt="Facebook" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p class="copyright-text">© 2025 - 2026 All Rights Reserved NavyMart</p>
+      </footer>
+    </main>
+  </body>
+</html>
