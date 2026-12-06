@@ -1,0 +1,424 @@
+:root {
+  --navy: #061b38;
+  --primary-blue: #0876d1;
+  --bright-blue: #31b7f4;
+  --light-blue: #eaf5ff;
+  --main-text: #152238;
+  --secondary-text: #718096;
+  --footer-text: #c2ddff;
+  --white: #ffffff;
+  --border-subtle: #d5dce4;
+  --divider-line: #e2e8f0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: "Zen Kaku Gothic Antique", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--main-text);
+  background-color: var(--navy);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-image: url("./assets/bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Pure CSS view switching radios (visually hidden) */
+.mode-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+#mode-login:checked ~ .top-action .mode-toggle-btn--to-login,
+#mode-register:checked ~ .top-action .mode-toggle-btn--to-register {
+  display: none;
+}
+
+#mode-login:checked ~ .page-wrapper #register-view,
+#mode-register:checked ~ .page-wrapper #login-view {
+  display: none;
+}
+
+/* Top-right mode switch button */
+.top-action {
+  position: fixed;
+  top: 20px;
+  right: 7%;
+  z-index: 20;
+}
+
+.mode-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 74px;
+  height: 32px;
+  padding: 0 18px;
+  background-color: rgba(6, 27, 56, 0.55);
+  color: var(--white);
+  border: 1px solid rgba(194, 221, 255, 0.55);
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  user-select: none;
+  backdrop-filter: blur(4px);
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mode-toggle-btn:hover {
+  background-color: rgba(8, 118, 209, 0.45);
+  border-color: var(--bright-blue);
+}
+
+/* Main centered stage */
+.page-wrapper {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 68px 24px 28px;
+}
+
+/* Split Auth Card */
+.auth-card {
+  width: 100%;
+  max-width: 920px;
+  min-height: 510px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--white);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(3, 12, 28, 0.48);
+}
+
+.auth-media {
+  position: relative;
+  background-color: #030710;
+  overflow: hidden;
+}
+
+.auth-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Right White Form Panel */
+.auth-panel {
+  background-color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 28px;
+}
+
+.auth-view {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.auth-form-container {
+  width: 100%;
+  max-width: 298px;
+}
+
+.auth-title {
+  margin: 0;
+  font-size: 29px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--main-text);
+}
+
+.auth-title--register {
+  margin-bottom: 16px;
+}
+
+.brand-accent {
+  color: var(--primary-blue);
+}
+
+.auth-subtitle {
+  margin: 6px 0 22px;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--secondary-text);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-field {
+  margin-bottom: 10px;
+}
+
+#register-form .form-field {
+  margin-bottom: 7px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--secondary-text);
+  text-transform: uppercase;
+}
+
+.field-input {
+  width: 100%;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9999px;
+  background-color: var(--white);
+  color: var(--main-text);
+  font-family: inherit;
+  font-size: 11px;
+  box-shadow: 0 3px 8px rgba(21, 34, 56, 0.06);
+  transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.field-input::placeholder {
+  font-size: 9px;
+  color: var(--secondary-text);
+  opacity: 0.75;
+}
+
+.field-input:hover {
+  border-color: #94a3b8;
+}
+
+.field-input:focus-visible {
+  outline: none;
+  border-color: var(--bright-blue);
+  box-shadow: 0 0 0 3px var(--light-blue);
+}
+
+/* Checkbox Row */
+.checkbox-row {
+  margin: 0 0 14px;
+}
+
+#register-form .checkbox-row {
+  margin: 2px 0 10px;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--secondary-text);
+  cursor: pointer;
+  user-select: none;
+  line-height: 1.4;
+}
+
+.checkbox-input {
+  width: 11px;
+  height: 11px;
+  margin: 0;
+  accent-color: var(--primary-blue);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.checkbox-input:focus-visible {
+  outline: 2px solid var(--bright-blue);
+  outline-offset: 2px;
+}
+
+/* Primary Action Button */
+.primary-btn {
+  width: 100%;
+  height: 36px;
+  border: none;
+  border-radius: 2px;
+  background-color: var(--navy);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(6, 27, 56, 0.22);
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.primary-btn:hover {
+  background-color: var(--primary-blue);
+  box-shadow: 0 6px 16px rgba(8, 118, 209, 0.28);
+}
+
+.primary-btn:active {
+  transform: translateY(1px);
+}
+
+.primary-btn:focus-visible {
+  outline: 2px solid var(--bright-blue);
+  outline-offset: 2px;
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 14px;
+}
+
+#register-view .divider {
+  margin: 14px 0 12px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--divider-line);
+}
+
+.divider span {
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--secondary-text);
+  text-transform: uppercase;
+}
+
+/* Social Login Row */
+.social-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.social-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--white);
+  border: 1px solid var(--divider-line);
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(21, 34, 56, 0.08);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.social-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.social-btn:hover {
+  border-color: var(--bright-blue);
+  background-color: var(--light-blue);
+  transform: translateY(-1px);
+}
+
+.social-btn:focus-visible {
+  outline: 2px solid var(--bright-blue);
+  outline-offset: 2px;
+}
+
+/* Footer Copyright */
+.site-footer {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.copyright-text {
+  margin: 0;
+  font-size: 10px;
+  color: var(--footer-text);
+  letter-spacing: 0.02em;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 860px) {
+  .top-action {
+    top: 16px;
+    right: 20px;
+  }
+
+  .page-wrapper {
+    padding: 68px 16px 24px;
+  }
+
+  .auth-card {
+    max-width: 440px;
+    min-height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .auth-media {
+    height: 180px;
+  }
+
+  .auth-panel {
+    padding: 32px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mode-toggle-btn,
+  .field-input,
+  .primary-btn,
+  .social-btn {
+    transition: none;
+  }
+}
